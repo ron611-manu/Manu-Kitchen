@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://manuskitchen.com/sitemap.xml

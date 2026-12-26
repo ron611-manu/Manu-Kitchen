@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manu’s Kitchen en casa — Recetario Familiar</title>
+  <meta name="description" content="Manu’s Kitchen en casa: colección de recetas familiares, postres, navidad y platos salados hechos con amor desde Venezuela.">
+  <meta property="og:title" content="Manu’s Kitchen en casa — Recetario Familiar">
+  <meta property="og:description" content="Recetas familiares, postres, navidad y platos salados compartidos con amor desde Venezuela por @mnalanaa.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/cover-bow.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient Light Sensor Layer (outside book cards) -->
+  <div class="ambient-light-layer" id="ambientLightLayer" aria-hidden="true"></div>
+
+  <!-- Top Utility Bar -->
+  <header class="topbar" aria-label="Controles del recetario">
+    <div class="topbar-brand">
+      <button type="button" class="brand-btn" id="goCoverBtn" aria-label="Manu’s Kitchen en casa">
+        <!-- Modern Rounded Chef Hat SVG Logo (inspired by user reference) -->
+        <svg class="brand-logo-svg" viewBox="0 0 44 40" width="38" height="34" aria-hidden="true">
+          <path d="M12 24.5 C7.5 23.5, 5.5 18.5, 8 14.5 C9.8 11.8, 13 11.2, 14.5 12 C15.2 7.5, 19.5 5.5, 23.5 7 C26 7.8, 27.5 9.8, 27.8 11.5 C31.5 10.5, 35.5 13, 35.8 17 C36.2 21, 33 24.2, 29 24.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M11.5 25 C17.5 23.2, 24.5 23.5, 30 25.8 L27.8 30.8 C22.5 29.2, 17 29.2, 11.8 30.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-main">Manu’s Kitchen</span>
+          <span class="brand-sub">en casa</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+          <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M13.5 13.5 L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <input type="search" id="searchInput" class="search-input" placeholder="Buscar receta…" aria-label="Buscar receta o ingrediente">
+      </div>
+
+      <button type="button" class="pill-btn" id="favFilterBtn" aria-pressed="false">
+        <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+          <path d="M10 17.2 L8.7 16 C4.1 11.8 1.2 9.2 1.2 5.9 C1.2 3.3 3.2 1.3 5.8 1.3 C7.3 1.3 8.7 2 10 3.2 C11.3 2 12.7 1.3 14.2 1.3 C16.8 1.3 18.8 3.3 18.8 5.9 C18.8 9.2 15.9 11.8 11.3 16 Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+        <span data-i18n="favorites">Favoritas</span>
+      </button>
+
+      <!-- Editor-only actions (visible when logged in as editor) -->
+      <button type="button" class="pill-btn pill-btn--accent editor-only" id="openAddModalBtn" hidden>
+        <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+          <path d="M10 4 V16 M4 10 H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span data-i18n="newRecipe">Nueva receta</span>
+      </button>
+
+      <button type="button" class="icon-btn editor-only" id="openPaletteBtn" hidden title="Cambiar paleta de color" aria-label="Cambiar paleta de color">
+        <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
+          <path d="M10 2.5 A7.5 7.5 0 1 0 17.5 10 C17.5 8.5, 16 7.8, 14.8 8.3 C13.5 8.8, 12.5 8, 12.5 6.8 C12.5 5.2, 13.5 4.2, 12.8 3.2 A7.5 7.5 0 0 0 10 2.5 Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="7" cy="8.5" r="1" fill="currentColor"/>
+          <circle cx="9.5" cy="6" r="1" fill="currentColor"/>
+          <circle cx="6.5" cy="12" r="1" fill="currentColor"/>
+        </svg>
+      </button>
+
+      <button type="button" class="pill-btn editor-only" id="quickLogoutBtn" hidden title="Salir del modo editora">
+        <span data-i18n="logoutEditor">Salir</span>
+      </button>
+
+      <button type="button" class="pill-btn lang-btn" id="langToggleBtn" aria-label="Cambiar idioma">ES | EN</button>
+
+      <button type="button" class="icon-btn" id="notifyBtn" title="Avisos de nuevas recetas" aria-label="Avisos de nuevas recetas">
+        <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
+          <path d="M10 2.5 A4.5 4.5 0 0 0 5.5 7 V10.5 L4 13.5 H16 L14.5 10.5 V7 A4.5 4.5 0 0 0 10 2.5 Z M8.2 15.5 A1.8 1.8 0 0 0 11.8 15.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <button type="button" class="icon-btn" id="themeToggleBtn" title="Modo claro u oscuro" aria-label="Modo claro u oscuro" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
+          <path d="M15.8 12.6 A6.5 6.5 0 0 1 7.4 4.2 A6.8 6.8 0 1 0 15.8 12.6 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
+          <circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M10 2.2 V4 M10 16 V17.8 M2.2 10 H4 M16 10 H17.8 M4.5 4.5 L5.8 5.8 M14.2 14.2 L15.5 15.5 M15.5 4.5 L14.2 5.8 M5.8 14.2 L4.5 15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <button type="button" class="icon-btn" id="printBtn" title="Imprimir o guardar PDF" aria-label="Imprimir o guardar PDF">
+        <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
+          <path d="M5 7 V2.5 H15 V7 M5 14 H3 A1.5 1.5 0 0 1 1.5 12.5 V8.5 A1.5 1.5 0 0 1 3 7 H17 A1.5 1.5 0 0 1 18.5 8.5 V12.5 A1.5 1.5 0 0 1 17 14 H15 M5 11.5 H15 V17.5 H5 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Search Results Dropdown -->
+  <div class="search-results" id="searchResults" hidden role="region" aria-label="Resultados de búsqueda"></div>
+
+  <!-- Main Book Stage -->
+  <main class="book-stage">
+    <!-- Chapter Ribbon Tabs -->
+    <nav class="chapter-ribbons" aria-label="Capítulos del recetario">
+      <button type="button" class="ribbon-tab is-active" data-nav="cover" data-i18n="navCover">Portada</button>
+      <button type="button" class="ribbon-tab" data-nav="index" data-i18n="navIndex">Índice</button>
+      <button type="button" class="ribbon-tab" data-nav="chapter:navidad" data-i18n="navNavidad">Navidad</button>
+      <button type="button" class="ribbon-tab" data-nav="chapter:postres" data-i18n="navPostres">Postres</button>
+      <button type="button" class="ribbon-tab" data-nav="chapter:salados" data-i18n="navSalados">Salados</button>
+      <button type="button" class="ribbon-tab" data-nav="chapter:bebidas" data-i18n="navBebidas">Bebidas &amp; Brunch</button>
+    </nav>
+
+    <!-- Open Book Spread -->
+    <section class="book-wrapper" aria-live="polite">
+      <div class="book-cover-backing" aria-hidden="true"></div>
+      <article class="book-spread" id="bookSpread">
+        <!-- Dynamic Left & Right Pages rendered by app.js -->
+      </article>
+    </section>
+
+    <!-- Kitchen Timer Bar -->
+    <aside class="floating-timer" id="floatingTimer" hidden aria-label="Temporizador de cocina">
+      <div class="timer-header">
+        <span class="timer-title" id="timerRecipeLabel">Temporizador</span>
+        <button type="button" class="timer-close" id="timerCloseBtn" aria-label="Cerrar temporizador">&times;</button>
+      </div>
+      <div class="timer-display" id="timerDisplay">00:00</div>
+      <div class="timer-actions">
+        <button type="button" class="timer-btn" id="timerToggleBtn">Pausar</button>
+        <button type="button" class="timer-btn timer-btn--ghost" id="timerResetBtn">Reiniciar</button>
+      </div>
+    </aside>
+
+    <!-- Page Turn Navigation -->
+    <nav class="page-controls" aria-label="Navegación de páginas">
+      <button type="button" class="page-nav-btn" id="prevPageBtn">
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+          <path d="M12.5 4.5 L7 10 L12.5 15.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span data-i18n="prevPage">Página anterior</span>
+      </button>
+
+      <div class="page-indicator" id="pageIndicator">Portada</div>
+
+      <button type="button" class="page-nav-btn" id="nextPageBtn">
+        <span data-i18n="nextPage">Página siguiente</span>
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+          <path d="M7.5 4.5 L13 10 L7.5 15.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </nav>
+  </main>
+
+  <!-- Editorial Author & Venezuela Footer Panel -->
+  <footer class="site-footer" aria-label="Sobre la autora y acceso de edición">
+    <div class="site-footer-inner">
+      <div class="footer-about">
+        <div class="footer-heading-row">
+          <span class="footer-title">Manu’s Kitchen <span class="footer-sub">en casa</span></span>
+          <a class="footer-ig" href="https://instagram.com/mnalanaa" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="15" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="14.3" cy="5.7" r="1" fill="currentColor"/>
+            </svg>
+            <span>@mnalanaa</span>
+          </a>
+        </div>
+        <p class="footer-bio" data-i18n="authorBio">
+          Soy estudiante de Ciencias Económicas en Venezuela, tengo 20 años y desde pequeña he ido guardando las recetas que han acompañado las mesas de mi familia. Este recetario es mi forma de atesorarlas y compartirlas contigo con mucho cariño.
+        </p>
+      </div>
+
+      <div class="footer-right-col">
+        <div class="venezuela-badge" title="Hecho desde Venezuela">
+          <!-- Exact Venezuela Silhouette Mask with Centered Heart -->
+          <div class="vzla-map-wrap" aria-hidden="true">
+            <div class="vzla-map-shape"></div>
+            <svg class="vzla-heart" viewBox="0 0 24 24" width="22" height="22">
+              <path d="M12 20.5 C12 20.5, 4 14.5, 4 8.8 C4 5.8, 6.4 3.8, 9 3.8 C10.6 3.8, 11.7 4.7, 12 5.6 C12.3 4.7, 13.4 3.8, 15 3.8 C17.6 3.8, 20 5.8, 20 8.8 C20 14.5, 12 20.5, 12 20.5 Z" fill="var(--bg-paper)" stroke="var(--accent-primary)" stroke-width="1.4"/>
+            </svg>
+          </div>
+          <span class="vzla-text" data-i18n="madeInVzla">Hecho con amor desde Venezuela</span>
+        </div>
+
+        <div class="footer-editor-bar">
+          <button type="button" class="editor-login-btn" id="editorAuthBtn">
+            <span id="editorAuthLabel" data-i18n="editorLogin">Soy la dueña / Entrar</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dedicated Print Sheet Container (populated dynamically for multi-recipe PDF) -->
+  <section class="print-sheet" id="printSheet" aria-hidden="true"></section>
+
+  <!-- Editor Login & Theme Palette Modal -->
+  <dialog class="modal-dialog" id="editorModal" aria-labelledby="editorModalTitle">
+    <form class="modal-card modal-card--narrow" id="editorForm" method="dialog">
+      <header class="modal-header">
+        <h2 id="editorModalTitle" class="modal-title">Modo Editora</h2>
+        <button type="button" class="modal-close" id="closeEditorBtn" aria-label="Cerrar">&times;</button>
+      </header>
+      <div class="modal-body" id="editorModalBody">
+        <!-- Rendered dynamically -->
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Color Palette Modal -->
+  <dialog class="modal-dialog" id="paletteModal" aria-labelledby="paletteModalTitle">
+    <div class="modal-card modal-card--narrow">
+      <header class="modal-header">
+        <h2 id="paletteModalTitle" class="modal-title" data-i18n="paletteTitle">Colorimetría del recetario</h2>
+        <button type="button" class="modal-close" id="closePaletteBtn" aria-label="Cerrar">&times;</button>
+      </header>
+      <div class="modal-body">
+        <p class="modal-intro" data-i18n="paletteIntro">Elige la paleta de color de toda la web y del sensor de luz:</p>
+        <div class="palette-grid" id="paletteGrid">
+          <button type="button" class="palette-option" data-palette="rosa"><span class="swatch swatch--rosa"></span>Rosa</button>
+          <button type="button" class="palette-option" data-palette="azul"><span class="swatch swatch--azul"></span>Azul</button>
+          <button type="button" class="palette-option" data-palette="amarillo"><span class="swatch swatch--amarillo"></span>Amarillo</button>
+          <button type="button" class="palette-option" data-palette="verde"><span class="swatch swatch--verde"></span>Verde</button>
+          <button type="button" class="palette-option" data-palette="rojo"><span class="swatch swatch--rojo"></span>Rojo</button>
+          <button type="button" class="palette-option" data-palette="naranja"><span class="swatch swatch--naranja"></span>Naranja</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Multi-Recipe Print / PDF Modal -->
+  <dialog class="modal-dialog" id="printModal" aria-labelledby="printModalTitle">
+    <div class="modal-card">
+      <header class="modal-header">
+        <h2 id="printModalTitle" class="modal-title" data-i18n="printTitle">Imprimir o guardar en PDF</h2>
+        <button type="button" class="modal-close" id="closePrintBtn" aria-label="Cerrar">&times;</button>
+      </header>
+      <div class="modal-body">
+        <p class="modal-intro" data-i18n="printIntro">Selecciona una o varias recetas para descargarlas o imprimirlas juntas en un documento limpio.</p>
+        <div class="form-field">
+          <input type="search" id="printSearchInput" placeholder="Buscar otra receta para incluir…" aria-label="Buscar receta para imprimir">
+        </div>
+        <div class="print-select-list" id="printSelectList"></div>
+        <div class="print-preview-box" id="printPreviewBox" hidden></div>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="pill-btn" id="togglePrintPreviewBtn" data-i18n="previewBtn">Vista previa</button>
+        <button type="button" class="pill-btn pill-btn--accent" id="confirmPrintBtn" data-i18n="downloadPdfBtn">Imprimir / Guardar PDF</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Add / Edit Recipe Modal -->
+  <dialog class="modal-dialog" id="recipeModal" aria-labelledby="modalTitle">
+    <form class="modal-card" id="recipeForm" method="dialog">
+      <header class="modal-header">
+        <h2 id="modalTitle" class="modal-title">Agregar nueva receta</h2>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Cerrar">&times;</button>
+      </header>
+
+      <div class="modal-body">
+        <input type="hidden" id="recipeIdInput">
+
+        <div class="form-row">
+          <div class="form-field form-field--grow">
+            <label for="recipeTitleInput">Nombre de la receta</label>
+            <input type="text" id="recipeTitleInput" required placeholder="Ej. Tarta de frambuesa y pistacho">
+          </div>
+          <div class="form-field">
+            <label for="recipeCategoryInput">Capítulo</label>
+            <select id="recipeCategoryInput" required>
+              <option value="navidad">Navidad</option>
+              <option value="postres">Postres</option>
+              <option value="salados">Salados</option>
+              <option value="bebidas">Bebidas &amp; Brunch</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="recipeSubtitleInput">Descripción breve o historia</label>
+          <input type="text" id="recipeSubtitleInput" placeholder="Ej. Masa sablé crujiente con crema diplomática de vainilla.">
+        </div>
+
+        <div class="form-row form-row--four">
+          <div class="form-field">
+            <label for="recipePrepInput">Tiempo (min)</label>
+            <input type="number" id="recipePrepInput" min="1" value="35" required>
+          </div>
+          <div class="form-field">
+            <label for="recipeServingsInput">Porciones</label>
+            <input type="number" id="recipeServingsInput" min="1" value="6" required>
+          </div>
+          <div class="form-field">
+            <label for="recipeDifficultyInput">Dificultad</label>
+            <select id="recipeDifficultyInput">
+              <option value="Fácil">Fácil</option>
+              <option value="Media">Media</option>
+              <option value="Especial">Especial</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="recipeTempInput">Horno / Temp.</label>
+            <input type="text" id="recipeTempInput" placeholder="Ej. 180 °C">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field form-field--grow">
+            <label for="recipeTagsInput">Etiquetas (separadas por coma)</label>
+            <input type="text" id="recipeTagsInput" placeholder="Ej. Para compartir, Sin gluten, Horno">
+          </div>
+          <div class="form-field form-field--grow">
+            <label for="recipeSourceInput">Origen o dedicatoria</label>
+            <input type="text" id="recipeSourceInput" placeholder="Ej. Receta de la abuela">
+          </div>
+        </div>
+
+        <div class="form-section-label">Información nutricional aproximada (por porción)</div>
+        <div class="form-row form-row--four">
+          <div class="form-field">
+            <label for="recipeKcalInput">Calorías (kcal)</label>
+            <input type="number" id="recipeKcalInput" min="0" value="320" required>
+          </div>
+          <div class="form-field">
+            <label for="recipeProteinInput">Proteína (g)</label>
+            <input type="number" id="recipeProteinInput" min="0" value="6">
+          </div>
+          <div class="form-field">
+            <label for="recipeCarbsInput">Carbos (g)</label>
+            <input type="number" id="recipeCarbsInput" min="0" value="38">
+          </div>
+          <div class="form-field">
+            <label for="recipeFatInput">Grasas (g)</label>
+            <input type="number" id="recipeFatInput" min="0" value="15">
+          </div>
+        </div>
+
+        <div class="form-section-label">Fotos o videos cortos de la receta (carrusel)</div>
+        <div class="form-row">
+          <div class="form-field form-field--grow">
+            <label for="recipeMediaUrlsInput">URLs de fotos o videos (una por línea)</label>
+            <textarea id="recipeMediaUrlsInput" rows="2" placeholder="https://... (opcional)"></textarea>
+          </div>
+          <div class="form-field form-field--grow">
+            <label for="recipeMediaFileInput">Subir una o varias fotos / videos cortos</label>
+            <input type="file" id="recipeMediaFileInput" accept="image/*,video/mp4,video/webm" multiple>
+          </div>
+        </div>
+        <div id="mediaQueueInfo" class="notify-status"></div>
+
+        <div class="crop-studio" id="cropStudio">
+          <div class="form-section-label">Encuadre y forma de la foto</div>
+          <div class="crop-studio-grid">
+            <div class="crop-preview-stage" id="cropPreviewStage" title="Arrastra la foto para encuadrarla">
+              <div class="crop-preview-frame crop-shape--rounded" id="cropPreviewFrame">
+                <img id="cropPreviewImg" src="assets/real-torta-1.jpg" alt="Vista previa de encuadre" draggable="false">
+              </div>
+            </div>
+            <div class="crop-controls">
+              <div class="form-field">
+                <label>Forma del marco</label>
+                <div class="topic-chips" id="photoShapeChips">
+                  <button type="button" class="topic-chip is-selected" data-shape="rounded"><span class="chip-dot"></span><span>Redondeada</span></button>
+                  <button type="button" class="topic-chip" data-shape="square"><span class="chip-dot"></span><span>Cuadrada</span></button>
+                  <button type="button" class="topic-chip" data-shape="circle"><span class="chip-dot"></span><span>Circular</span></button>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="cropZoomInput">Zoom (<span id="cropZoomVal">1.0x</span>)</label>
+                <input type="range" id="cropZoomInput" min="1" max="2.5" step="0.05" value="1">
+              </div>
+              <div class="form-row">
+                <div class="form-field form-field--grow">
+                  <label for="cropXInput">Horizontal (<span id="cropXVal">50%</span>)</label>
+                  <input type="range" id="cropXInput" min="0" max="100" step="1" value="50">
+                </div>
+                <div class="form-field form-field--grow">
+                  <label for="cropYInput">Vertical (<span id="cropYVal">50%</span>)</label>
+                  <input type="range" id="cropYInput" min="0" max="100" step="1" value="50">
+                </div>
+              </div>
+              <button type="button" class="pill-btn" id="resetCropBtn" style="align-self:flex-start;">Centrar foto</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="recipeDryIngredientsInput">Ingredientes secos (<code>cantidad | unidad | ingrediente</code>)</label>
+          <textarea id="recipeDryIngredientsInput" rows="3" required placeholder="200 | g | harina de trigo&#10;45 | g | azúcar glass"></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="recipeLiquidIngredientsInput">Ingredientes líquidos (<code>cantidad | unidad | ingrediente</code>)</label>
+          <textarea id="recipeLiquidIngredientsInput" rows="3" placeholder="120 | ml | leche o crema para batir&#10;1 | cdta | esencia de vainilla"></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="recipeStepsInput">Preparación (un paso por línea)</label>
+          <textarea id="recipeStepsInput" rows="4" required placeholder="Precalienta el horno a 180 °C.&#10;Mezcla los secos antes de integrar los líquidos."></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="recipeNoteInput">Tip personal / Marginalia</label>
+          <input type="text" id="recipeNoteInput" placeholder="Ej. Servir tibia con crema batida.">
+        </div>
+      </div>
+
+      <footer class="modal-footer">
+        <button type="button" class="pill-btn" id="cancelModalBtn">Cancelar</button>
+        <button type="submit" class="pill-btn pill-btn--accent">Guardar en el libro</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Updates / Notifications Subscription Modal -->
+  <dialog class="modal-dialog" id="notifyModal" aria-labelledby="notifyModalTitle">
+    <form class="modal-card modal-card--narrow" id="notifyForm" method="dialog">
+      <header class="modal-header">
+        <h2 id="notifyModalTitle" class="modal-title" data-i18n="notifyTitle">Avisos de nuevas recetas</h2>
+        <button type="button" class="modal-close" id="closeNotifyBtn" aria-label="Cerrar">&times;</button>
+      </header>
+      <div class="modal-body">
+        <p class="modal-intro" data-i18n="notifyIntro">Elige tus capítulos favoritos para enterarte cada vez que publique una receta nueva.</p>
+
+        <div class="form-field">
+          <label for="notifyEmailInput" data-i18n="notifyEmailLabel">Tu correo electrónico</label>
+          <input type="email" id="notifyEmailInput" placeholder="tu@correo.com" required>
+        </div>
+
+        <div class="form-field">
+          <label data-i18n="notifyChaptersLabel">Capítulos que te interesan</label>
+          <div class="topic-chips" id="notifyTopicChips">
+            <button type="button" class="topic-chip is-selected" data-cat="navidad" aria-pressed="true"><span class="chip-dot"></span><span>Navidad</span></button>
+            <button type="button" class="topic-chip is-selected" data-cat="postres" aria-pressed="true"><span class="chip-dot"></span><span>Postres</span></button>
+            <button type="button" class="topic-chip is-selected" data-cat="salados" aria-pressed="true"><span class="chip-dot"></span><span>Salados</span></button>
+            <button type="button" class="topic-chip is-selected" data-cat="bebidas" aria-pressed="true"><span class="chip-dot"></span><span>Bebidas &amp; Brunch</span></button>
+          </div>
+        </div>
+
+        <div class="notify-browser-row">
+          <button type="button" class="pill-btn" id="enableBrowserPushBtn" data-i18n="enableAlertsBtn">Activar alertas en este navegador</button>
+          <span class="notify-status" id="notifyStatusText"></span>
+        </div>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="pill-btn" id="cancelNotifyBtn" data-i18n="cancelBtn">Cancelar</button>
+        <button type="submit" class="pill-btn pill-btn--accent" data-i18n="saveSubBtn">Guardar suscripción</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="data/recipes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
